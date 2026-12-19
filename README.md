@@ -1,5 +1,6 @@
 # Laravel Transaction Guard
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/ismailelbery/laravel-transaction-guard.svg?style=flat-square)](https://packagist.org/packages/ismailelbery/laravel-transaction-guard)
 [![Tests](https://img.shields.io/github/actions/workflow/status/IsmailElbery/laravel-transaction-guard/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/IsmailElbery/laravel-transaction-guard/actions)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE.md)
 
