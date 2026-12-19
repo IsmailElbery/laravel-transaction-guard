@@ -1,0 +1,49 @@
+{
+    "name": "ismailelbery/laravel-transaction-guard",
+    "description": "Detect Laravel HTTP client calls made while a database transaction is still open.",
+    "keywords": ["laravel", "database", "transaction", "http", "side-effects", "after-commit"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ismail Elbery"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/database": "^12.0",
+        "illuminate/http": "^12.0",
+        "illuminate/log": "^12.0",
+        "illuminate/support": "^12.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.8",
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Elbery\\TransactionGuard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Elbery\\TransactionGuard\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Elbery\\TransactionGuard\\GuardServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
