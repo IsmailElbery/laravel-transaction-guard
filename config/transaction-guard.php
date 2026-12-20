@@ -32,4 +32,28 @@ return [
 
     'log_channel' => env('TRANSACTION_GUARD_LOG_CHANNEL'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Ignore
+    |--------------------------------------------------------------------------
+    |
+    | Requests and connections the guard skips entirely: no warning, no event,
+    | no exception. Everything is empty by default.
+    |
+    |   methods      HTTP methods, case-insensitive, e.g. ['GET', 'HEAD']
+    |   hosts        Hosts only, case-insensitive. The scheme, port, path and
+    |                query are never compared. "*.example.com" matches any
+    |                subdomain such as "api.example.com", but not
+    |                "example.com" itself.
+    |   connections  Database connection names. A transaction open on one of
+    |                these is not reported; other connections are still checked.
+    |
+    */
+
+    'ignore' => [
+        'methods' => [],
+        'hosts' => [],
+        'connections' => [],
+    ],
+
 ];

@@ -75,6 +75,30 @@ The location is the first line of **your** code in the call stack (frames in `ve
 
 The message contains only the HTTP method, the connection name, the transaction depth and the code location. The URL, headers and body are **never** included: they can carry tokens, API keys and personal data. `UnsafeHttpRequest` also exposes `$method`, `$connection`, `$depth`, `$callerFile` and `$callerLine` as read-only properties.
 
+## Ignoring known-safe calls
+
+Some calls inside a transaction are acceptable, such as a read-only lookup on an internal service. Skip them in `config/transaction-guard.php`. An ignored call produces no warning, no event and no exception.
+
+```php
+'ignore' => [
+    'methods' => ['GET', 'HEAD'],
+    'hosts' => ['rates.internal.test', '*.example.com'],
+    'connections' => ['logs'],
+],
+```
+
+| Key | Matches |
+|---|---|
+| `methods` | HTTP methods, case-insensitive |
+| `hosts` | The request's host only, case-insensitive. The scheme, port, path and query are never compared. `*.example.com` matches any subdomain (`api.example.com`, `a.b.example.com`) but not `example.com` itself; list both if you want both. A wildcard is only allowed as a leading `*.`. |
+| `connections` | Database connection names, exact match. A transaction open on an ignored connection is not reported, but the other connections are still checked. |
+
+Everything is empty by default. An invalid value, such as a string instead of an array or a pattern like `api.*.com`, throws an `InvalidArgumentException` on the first HTTP request instead of being silently ignored.
+
+Ignoring `GET` is a trade-off: a read-only request cannot charge a card twice, but it still keeps the transaction, and its locks, open for as long as the remote service takes to answer.
+
+If you published the config file before v0.2, add the `ignore` section yourself. Without it, nothing is ignored.
+
 ## Getting notified
 
 In `warn` and `throw` modes the guard dispatches `Elbery\TransactionGuard\Events\UnsafeHttpRequestDetected` before it logs or throws. It carries `method`, `connection`, `depth`, `mode`, `file`, `line` and a `location()` helper, and never the URL, headers or body.

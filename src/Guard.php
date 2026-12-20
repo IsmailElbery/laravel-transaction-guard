@@ -3,6 +3,7 @@
 namespace Elbery\TransactionGuard;
 
 use Elbery\TransactionGuard\Events\UnsafeHttpRequestDetected;
+use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\DatabaseManager;
@@ -19,6 +20,7 @@ final class Guard
         private readonly DatabaseManager $db,
         private readonly Dispatcher $events,
         private readonly LogManager $log,
+        private readonly Config $config,
     ) {}
 
     public function handle(RequestSending $event): void
@@ -34,9 +36,19 @@ final class Guard
             return;
         }
 
+        $ignore = IgnoreRules::fromConfig($this->config->get('transaction-guard.ignore'));
+
+        if ($ignore->ignoresMethod($event->request->method()) || $ignore->ignoresHost($event->request->url())) {
+            return;
+        }
+
         // Only look at connections that are already resolved: never open a new
         // connection just to ask whether it has a transaction.
         foreach ($this->db->getConnections() as $name => $connection) {
+            if ($ignore->ignoresConnection((string) $name)) {
+                continue;
+            }
+
             $depth = $connection->transactionLevel();
 
             if ($depth < 1) {
@@ -76,12 +88,12 @@ final class Guard
         }
 
         // A null channel resolves to the application's default channel.
-        $this->log->channel($this->app['config']->get('transaction-guard.log_channel'))->warning($message);
+        $this->log->channel($this->config->get('transaction-guard.log_channel'))->warning($message);
     }
 
     private function mode(): string
     {
-        $mode = $this->app['config']->get('transaction-guard.mode', 'auto');
+        $mode = $this->config->get('transaction-guard.mode', 'auto');
 
         if ($mode === 'auto') {
             return $this->app->environment('local') ? 'warn' : 'off';

@@ -6,6 +6,7 @@ All notable changes to this package are documented in this file.
 
 ### Added
 
+- `ignore` config to skip known-safe calls: HTTP `methods`, request `hosts` (with leading `*.` wildcards) and database `connections`. Empty by default, so existing behavior does not change. Invalid values throw an explicit `InvalidArgumentException`.
 - Laravel 13 support (PHP 8.3 – 8.5).
 - Laravel 11 support (11.33.2+, PHP 8.2 – 8.4). Laravel 11 is past its security support; see the README.
 - PHP 8.4 and 8.5 support for Laravel 12.
