@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented in this file.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-20
 
 ### Added
 
@@ -11,6 +11,10 @@ All notable changes to this package are documented in this file.
 - Laravel 11 support (11.33.2+, PHP 8.2 – 8.4). Laravel 11 is past its security support; see the README.
 - PHP 8.4 and 8.5 support for Laravel 12.
 - CI matrix covering every supported Laravel and PHP combination, plus a `prefer-lowest` job for each Laravel version.
+- Tests on a real MySQL 8 server (rollback, savepoints, `afterCommit`), run in CI and locally when `TG_MYSQL_HOST` is set.
+- `UnsafeHttpRequest::location()`, the same `file:line` helper the event already has.
+- `SECURITY.md` with private vulnerability reporting, and `CONTRIBUTING.md`.
+- `homepage` and `support` links in `composer.json`.
 
 ## [0.1.0] - 2026-12-19
 

@@ -68,3 +68,46 @@ jobs:
 
       - name: Run tests
         run: vendor/bin/phpunit
+
+  mysql:
+    runs-on: ubuntu-latest
+
+    name: MySQL 8 - PHP 8.3 - Laravel 13.*
+
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: transaction_guard
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, curl, libxml, mbstring, pdo, pdo_sqlite, sqlite3, pdo_mysql
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer require "laravel/framework:13.*" "orchestra/testbench:11.*" --dev --no-interaction --no-update
+          composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+
+      - name: Run tests (MySQL tests included)
+        env:
+          TG_MYSQL_HOST: 127.0.0.1
+          TG_MYSQL_PORT: 3306
+          TG_MYSQL_DATABASE: transaction_guard
+          TG_MYSQL_USERNAME: root
+        run: vendor/bin/phpunit --fail-on-skipped

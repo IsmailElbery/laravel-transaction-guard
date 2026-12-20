@@ -73,7 +73,7 @@ HTTP POST during open transaction (connection=mysql, depth=1) at app/Services/Sm
 
 The location is the first line of **your** code in the call stack (frames in `vendor/` are skipped), so it points at the `Http::post(...)` call, not at Laravel's internals.
 
-The message contains only the HTTP method, the connection name, the transaction depth and the code location. The URL, headers and body are **never** included: they can carry tokens, API keys and personal data. `UnsafeHttpRequest` also exposes `$method`, `$connection`, `$depth`, `$callerFile` and `$callerLine` as read-only properties.
+The message contains only the HTTP method, the connection name, the transaction depth and the code location. The URL, headers and body are **never** included: they can carry tokens, API keys and personal data. `UnsafeHttpRequest` also exposes `$method`, `$connection`, `$depth`, `$callerFile` and `$callerLine` as read-only properties, and the same `location()` helper as the event. (The names differ from the event's `file` and `line` because PHP's `Exception` already defines those, for where the exception was thrown.)
 
 ## Ignoring known-safe calls
 
@@ -200,6 +200,14 @@ composer test
 ```
 
 The suite includes a real-transport check: it starts PHP's built-in web server and asserts that it receives zero requests in `throw` mode inside a transaction and one request outside.
+
+The tests use in-memory SQLite. A second set runs on a real MySQL server, covering real rollbacks, savepoints and `afterCommit`. It is skipped unless `TG_MYSQL_HOST` is set:
+
+```bash
+TG_MYSQL_HOST=127.0.0.1 TG_MYSQL_DATABASE=transaction_guard TG_MYSQL_USERNAME=root composer test
+```
+
+`TG_MYSQL_PORT` and `TG_MYSQL_PASSWORD` are also read. CI runs this set against MySQL 8 on every push.
 
 ## Changelog
 

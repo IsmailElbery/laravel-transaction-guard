@@ -53,6 +53,8 @@ final class DetectionEventTest extends TestCase
         } catch (UnsafeHttpRequest $e) {
             self::assertSame($this->thisFile(), $e->callerFile);
             self::assertSame($line, $e->callerLine);
+            self::assertSame($this->thisFile().':'.$line, $e->location());
+            self::assertSame($this->detected[0]->location(), $e->location());
             self::assertStringContainsString(' at '.$this->thisFile().':'.$line.'.', $e->getMessage());
         }
 
