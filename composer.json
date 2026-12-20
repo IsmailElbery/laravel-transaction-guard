@@ -11,14 +11,14 @@
     ],
     "require": {
         "php": "^8.2",
-        "illuminate/database": "^12.0",
-        "illuminate/http": "^12.0",
-        "illuminate/log": "^12.0",
-        "illuminate/support": "^12.0"
+        "illuminate/database": "^11.33.2|^12.0|^13.0",
+        "illuminate/http": "^11.33.2|^12.0|^13.0",
+        "illuminate/log": "^11.33.2|^12.0|^13.0",
+        "illuminate/support": "^11.33.2|^12.0|^13.0"
     },
     "require-dev": {
         "guzzlehttp/guzzle": "^7.8",
-        "orchestra/testbench": "^10.0",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
         "phpunit/phpunit": "^11.5"
     },
     "autoload": {

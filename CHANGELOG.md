@@ -2,6 +2,15 @@
 
 All notable changes to this package are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Laravel 13 support (PHP 8.3 – 8.5).
+- Laravel 11 support (11.33.2+, PHP 8.2 – 8.4). Laravel 11 is past its security support; see the README.
+- PHP 8.4 and 8.5 support for Laravel 12.
+- CI matrix covering every supported Laravel and PHP combination, plus a `prefer-lowest` job for each Laravel version.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

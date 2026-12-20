@@ -25,8 +25,15 @@ Transaction Guard listens to Laravel's `RequestSending` event and checks every d
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 12
+| Laravel | PHP |
+|---|---|
+| 13 | 8.3 – 8.5 |
+| 12 | 8.2 – 8.5 |
+| 11.33.2+ | 8.2 – 8.4 |
+
+Every combination above runs in CI, including the lowest supported release of each Laravel version.
+
+> **Laravel 11** is past the end of its security support, and every Laravel 11 release has open security advisories. The package works on it and stays tested there, as a convenience for applications that cannot upgrade yet, but support may be dropped in a future major version. Upgrading Laravel is the real fix.
 
 ## Installation
 
